@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  Apple 工业风 · 跨境品类市场调研报告模板(固定风格,勿自由发挥)
+  用法:复制本文件 → 改 <title>/Hero/声明条 → 按 references/report-structure.md
+        的章节范式增删 <section> → 每个组件下方都有 <!-- 用法 --> 注释
+  规则:正文专业中文;id/class 用英文;每张表/图/卡的 .foot 必须写六项口径附注;
+        缺失数据一律 "—",绝不臆造。
+  ============================================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{品类}{市场}市场调研报告 · {口径副标}</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root{
+ --bg:#fbfbfd; --surface:#fff; --g900:#1d1d1f; --g700:#424245; --g500:#6e6e73;
+ --g300:#d2d2d7; --g100:#f5f5f7; --blue:#0071e3; --blue2:#2997ff; --green:#34c759;
+ --red:#ff3b30; --orange:#ff9500; --purple:#af52de; --teal:#5ac8fa; --pink:#ff2d92;
+ --rsm:8px; --rmd:14px; --rlg:22px; --rxl:32px;
+ --sh-sm:0 2px 8px rgba(0,0,0,.04); --sh-md:0 8px 28px rgba(0,0,0,.06); --sh-lg:0 20px 50px rgba(0,0,0,.08);
+ --fd:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;
+ --ft:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--ft);background:var(--bg);color:var(--g900);line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1;}
+.nav-bar{position:sticky;top:0;z-index:100;background:rgba(251,251,253,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06);}
+.nav-c{max-width:1200px;margin:0 auto;padding:0 28px;height:54px;display:flex;align-items:center;justify-content:space-between;}
+.nav-brand{font-family:var(--fd);font-weight:600;font-size:16px;letter-spacing:-.01em;}
+.nav-brand span{color:var(--g500);font-weight:400;}
+.nav-links{display:flex;gap:20px;font-size:13px;}
+.nav-links a{color:var(--g700);text-decoration:none;transition:color .2s;white-space:nowrap;}
+.nav-links a:hover{color:var(--blue);}
+.hero{padding:88px 28px 48px;text-align:center;background:radial-gradient(ellipse at top,#eef1f6 0%,#fbfbfd 62%);}
+.hero-tag{display:inline-block;padding:6px 16px;background:rgba(0,113,227,.1);color:var(--blue);border-radius:100px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:20px;}
+.hero h1{font-family:var(--fd);font-size:clamp(32px,4.6vw,58px);font-weight:700;line-height:1.07;letter-spacing:-.025em;background:linear-gradient(180deg,#1d1d1f,#424245);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:16px;}
+.hero-sub{font-size:clamp(15px,1.7vw,20px);color:var(--g500);max-width:740px;margin:0 auto 24px;line-height:1.5;}
+.hero-meta{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;font-size:13px;color:var(--g500);}
+.hero-meta b{color:var(--g900);font-weight:600;}
+.section{max-width:1200px;margin:0 auto;padding:60px 28px;}
+.sec-head{text-align:center;margin-bottom:40px;}
+.eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.08em;text-transform:uppercase;margin-bottom:11px;}
+.sec-title{font-family:var(--fd);font-size:clamp(26px,3.2vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.13;margin-bottom:13px;}
+.sec-desc{font-size:16px;color:var(--g500);max-width:760px;margin:0 auto;line-height:1.55;}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.card{background:var(--surface);border-radius:var(--rlg);padding:26px;box-shadow:var(--sh-sm);transition:transform .3s,box-shadow .3s;}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh-md);}
+.card .lab{font-size:12px;color:var(--g500);font-weight:500;text-transform:uppercase;letter-spacing:.05em;margin-bottom:9px;}
+.card .val{font-family:var(--fd);font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1;}
+.card .val.up{color:var(--green);} .card .val.down{color:var(--red);}
+.card .note{margin-top:9px;font-size:11.5px;color:var(--g500);line-height:1.4;}
+.tw{background:var(--surface);border-radius:var(--rlg);overflow:hidden;box-shadow:var(--sh-md);margin-top:24px;overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;min-width:640px;}
+thead{background:var(--g100);}
+thead th{padding:13px 10px;text-align:center;font-weight:600;font-size:12px;color:var(--g700);text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid var(--g300);white-space:nowrap;}
+thead th.l{text-align:left;}
+tbody td{padding:12px 10px;border-bottom:1px solid #f0f0f3;text-align:center;vertical-align:middle;}
+tbody td.l{text-align:left;}
+tbody tr:hover{background:#fafafb;}
+tbody tr:last-child td{border-bottom:none;}
+.mom{font-weight:700;font-size:13px;}
+.mom.up{color:var(--green);} .mom.down{color:var(--red);} .mom.flat{color:var(--g500);} .mom.na{color:var(--orange);}
+.sub2{display:block;font-size:10px;color:var(--g500);font-weight:500;margin-top:2px;}
+.foot{font-size:11px;color:var(--g500);margin-top:10px;line-height:1.55;padding:0 4px;}
+.foot b{color:var(--g700);}
+.icon{font-size:13px;}
+.pill{display:inline-block;padding:2px 9px;border-radius:100px;font-size:11px;font-weight:600;}
+.pill.g{background:rgba(52,199,89,.12);color:#1a7a33;} .pill.r{background:rgba(255,59,48,.1);color:#c0271f;}
+.pill.o{background:rgba(255,149,0,.13);color:#9a5b00;} .pill.b{background:rgba(0,113,227,.1);color:#005bb3;}
+.pill.p{background:rgba(175,82,222,.12);color:#7b2da8;}
+.ibox{margin-top:32px;background:linear-gradient(135deg,#f5f5f7,#fbfbfd);border-radius:var(--rlg);padding:30px 34px;border:1px solid #ececf0;}
+.ibox h4{font-family:var(--fd);font-size:18px;font-weight:700;margin-bottom:16px;}
+.ibox ul{list-style:none;display:flex;flex-direction:column;gap:13px;}
+.ibox li{font-size:14.5px;line-height:1.55;color:var(--g700);padding-left:22px;position:relative;}
+.ibox li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--blue);}
+.ibox li b{color:var(--g900);font-weight:600;}
+.warn{background:linear-gradient(135deg,#fff6ec,#fffdf9);border:1px solid #ffe2bf;}
+.warn h4{color:#9a5b00;} .warn li::before{background:var(--orange);}
+.declare{max-width:1200px;margin:24px auto 0;padding:0 28px;}
+.declare-inner{background:var(--surface);border:1px solid var(--g300);border-radius:var(--rlg);padding:22px 26px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 28px;box-shadow:var(--sh-sm);}
+.declare-inner div{font-size:12.5px;color:var(--g700);line-height:1.5;}
+.declare-inner b{color:var(--g900);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--blue);margin-bottom:2px;}
+.tabs{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap;}
+.tab-btn{padding:9px 18px;border-radius:100px;border:1px solid var(--g300);background:var(--surface);font-size:13px;font-weight:600;color:var(--g700);cursor:pointer;transition:all .2s;}
+.tab-btn.active{background:var(--g900);color:#fff;border-color:var(--g900);}
+.tab-pane{display:none;} .tab-pane.active{display:block;}
+.flag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:20px;}
+.flag-card{background:var(--surface);border-radius:var(--rlg);padding:22px 24px;box-shadow:var(--sh-sm);border-top:3px solid var(--blue);}
+.flag-card h4{font-family:var(--fd);font-size:16px;margin-bottom:6px;}
+.flag-card .big{font-family:var(--fd);font-size:28px;font-weight:700;margin:6px 0;}
+.flag-card .ml{font-size:12px;color:var(--g500);line-height:1.5;margin-top:8px;}
+.bar-track{display:flex;height:24px;border-radius:6px;overflow:hidden;background:var(--g100);margin-top:6px;}
+.seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-weight:600;min-width:0;}
+.seg.b0{background:#0071e3;} .seg.b1{background:#5ac8fa;} .seg.b2{background:#ff9500;} .seg.b3{background:#af52de;}
+.lgd{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--g500);margin-top:8px;}
+.lgd span{display:inline-flex;align-items:center;gap:5px;} .dot{width:9px;height:9px;border-radius:2px;}
+.star-bar{display:inline-flex;align-items:center;gap:6px;}
+.star-track{width:60px;height:7px;background:var(--g100);border-radius:4px;overflow:hidden;}
+.star-fill{height:100%;background:var(--green);}
+.foot-sec{padding:36px 28px 64px;text-align:center;font-size:12px;color:var(--g500);max-width:1200px;margin:0 auto;line-height:1.7;}
+@media(max-width:980px){.cards{grid-template-columns:1fr 1fr;}.declare-inner{grid-template-columns:1fr;}.nav-links{display:none;}}
+@media(max-width:560px){.cards{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- ============ 吸顶导航:每章一个锚点 ============ -->
+<div class="nav-bar"><div class="nav-c">
+  <div class="nav-brand">{品类}{市场} <span>· 市场调研报告</span></div>
+  <div class="nav-links">
+    <a href="#overview">市场大盘</a>
+    <a href="#price">价格段</a>
+    <a href="#competitors">竞品格局</a>
+    <a href="#tech">技术横评</a>
+    <a href="#topsku">Top SKU</a>
+    <a href="#consumer">用户洞察</a>
+    <a href="#strategy">战略建议</a>
+    <a href="#appendix">附录</a>
+  </div>
+</div></div>
+
+<!-- ============ Hero:英文小标签 + 中文主标题 + 关键指标 ============ -->
+<div class="hero">
+  <div class="hero-tag">2026 Q2 · {Category} {Market} Market Report</div>
+  <h1>{品类}{市场}<br>市场调研报告</h1>
+  <p class="hero-sub">{一句话副标:解构 {市场} 真实竞争格局与增长机会,注明数据口径}</p>
+  <div class="hero-meta">
+    <span>月销量合计 <b>{—}</b></span>
+    <span>月销额合计 <b>{—}</b></span>
+    <span>加权均价 <b>{—}</b></span>
+    <span>数据截止 <b>{YYYY-MM-DD}</b></span>
+  </div>
+</div>
+
+<!-- ============ 全局口径声明条(强制,紧跟 Hero,六项一次写全)============ -->
+<div class="declare">
+  <div class="declare-inner">
+    <div><b>品类范围</b>仅含 {纳入子品类🌀🪮}(已剔除 {排除清单})</div>
+    <div><b>数据源</b>{Sorftime × 平台 Top100 实时 / 用户提供};经统一分类器过滤,可审计</div>
+    <div><b>时间口径</b>{单月快照 / 滚动月均 + 窗口}</div>
+    <div><b>增速口径</b>{YoY 滚动年同比 / MoM 环比 / 仅趋势}</div>
+    <div><b>汇率</b>{换算方式 / 以抓取当期为准}</div>
+    <div><b>局限</b>{无数据市场处理 / 不可用站点 / 缺失字段标"—"}</div>
+  </div>
+</div>
+
+<!-- ============ Ch.01 市场大盘:指标卡 + 数据表 ============ -->
+<section class="section" id="overview">
+  <div class="sec-head">
+    <div class="eyebrow">01 · Market Overview</div>
+    <h2 class="sec-title">{一句话洞察大标题}</h2>
+    <p class="sec-desc">{本章一句话结论}</p>
+  </div>
+
+  <!-- 指标卡阵列 -->
+  <div class="cards">
+    <div class="card"><div class="lab">月销量合计</div><div class="val">{—}</div><div class="note">{口径备注}</div></div>
+    <div class="card"><div class="lab">月销额合计</div><div class="val">{—}</div><div class="note">{口径备注}</div></div>
+    <div class="card"><div class="lab">同比增速</div><div class="val up">{+—%}</div><div class="note">{YoY/MoM 口径}</div></div>
+    <div class="card"><div class="lab">加权均价</div><div class="val">{—}</div><div class="note">{汇率口径}</div></div>
+  </div>
+
+  <!-- 数据表(数字列 tabular-nums,行尾带子品类标签)-->
+  <div class="tw"><table>
+    <thead><tr>
+      <th class="l">市场</th><th>月销量</th><th>月销额</th><th>增速</th><th>均价</th><th>子品类</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="l">{国家}</td><td>{—}</td><td>{—}</td>
+        <td><span class="mom up">+{—}%</span></td><td>{—}</td>
+        <td><span class="icon">🌀</span></td>
+      </tr>
+      <!-- 缺失值示例:无数据填 — 并在 foot 说明 -->
+      <tr>
+        <td class="l">{无数据国家}</td><td>—</td><td>—</td>
+        <td><span class="mom na">—</span></td><td>—</td><td>—</td>
+      </tr>
+    </tbody>
+  </table></div>
+  <p class="foot">
+    <b>数据源</b>{...} · <b>时间口径</b>{...} · <b>指标口径</b>{...} ·
+    <b>品类范围</b>{...} · <b>汇率</b>{...} · <b>局限</b>{...}
+  </p>
+
+  <!-- 章末洞察盒(蓝) -->
+  <div class="ibox">
+    <h4>核心洞察</h4>
+    <ul>
+      <li><b>{要点1}</b>:{展开}</li>
+      <li><b>{要点2}</b>:{展开}</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ Ch.02 价格段:堆叠条 + 图例 ============ -->
+<section class="section" id="price">
+  <div class="sec-head">
+    <div class="eyebrow">02 · Price Bands</div>
+    <h2 class="sec-title">{价格段洞察大标题}</h2>
+    <p class="sec-desc">{找价格空白带的一句话}</p>
+  </div>
+
+  <div class="bar-track">
+    <div class="seg b0" style="width:35%">35%</div>
+    <div class="seg b1" style="width:30%">30%</div>
+    <div class="seg b2" style="width:22%">22%</div>
+    <div class="seg b3" style="width:13%">13%</div>
+  </div>
+  <div class="lgd">
+    <span><i class="dot" style="background:#0071e3"></i>&lt;$50</span>
+    <span><i class="dot" style="background:#5ac8fa"></i>$50–100</span>
+    <span><i class="dot" style="background:#ff9500"></i>$100–200</span>
+    <span><i class="dot" style="background:#af52de"></i>&gt;$200</span>
+  </div>
+  <p class="foot"><b>数据源</b>{...} · <b>时间口径</b>{...} · <b>价格段阈值</b>{固定档/分位数,已折美元}</p>
+
+  <div class="ibox warn">
+    <h4>风险提示</h4>
+    <ul><li><b>{风险点}</b>:{展开}</li></ul>
+  </div>
+</section>
+
+<!-- ============ Ch.03 竞品格局:市占率表 + 状态药丸 ============ -->
+<section class="section" id="competitors">
+  <div class="sec-head">
+    <div class="eyebrow">03 · Competitive Landscape</div>
+    <h2 class="sec-title">{竞品格局大标题}</h2>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th class="l">品牌</th><th>市占率</th><th>定位</th><th>子品类</th></tr></thead>
+    <tbody>
+      <tr><td class="l">{品牌}</td><td>{—%}</td><td><span class="pill b">高端</span></td><td>🌀</td></tr>
+      <tr><td class="l">{品牌}</td><td>{—%}</td><td><span class="pill g">入门走量</span></td><td>🪮</td></tr>
+    </tbody>
+  </table></div>
+  <p class="foot"><b>集中度</b>CR3={—}% · <b>口径</b>当期 Top100 快照 · <b>数据源</b>{...}</p>
+</section>
+
+<!-- ============ Ch.05 Top SKU:tab 切换(国家 + 子tab)============ -->
+<section class="section" id="topsku">
+  <div class="sec-head">
+    <div class="eyebrow">05 · Top SKU Deep Dive</div>
+    <h2 class="sec-title">Top SKU 深度拆解</h2>
+  </div>
+
+  <!-- 国家级 tab -->
+  <div class="tabs" id="sku-country-tabs">
+    <button class="tab-btn active" data-cty="A">🏳️ {国家A} Top10</button>
+    <button class="tab-btn" data-cty="B">🏳️ {国家B} Top10</button>
+  </div>
+
+  <div class="country-pane active" data-cty="A">
+    <!-- 子 tab:基础/技术/口碑 -->
+    <div class="tabs sku-subtabs" data-owner="A">
+      <button class="tab-btn active" data-sub="t1">① 基础信息 + 销售</button>
+      <button class="tab-btn" data-sub="t2">② 技术参数</button>
+      <button class="tab-btn" data-sub="t3">③ 评测 + 口碑</button>
+    </div>
+    <div class="sku-subpane active" data-owner="A" data-sub="t1">
+      <div class="tw"><table>
+        <thead><tr><th>#</th><th class="l">SKU</th><th>价格</th><th>月销</th><th>子品类</th></tr></thead>
+        <tbody><tr><td>1</td><td class="l">{标题}</td><td>{—}</td><td>{—}</td><td>🌀</td></tr></tbody>
+      </table></div>
+    </div>
+    <div class="sku-subpane" data-owner="A" data-sub="t2">
+      <div class="tw"><table>
+        <thead><tr><th class="l">SKU</th><th>功率</th><th>RPM</th><th>配件数</th></tr></thead>
+        <tbody><tr><td class="l">{标题}</td><td>—</td><td>—</td><td>{—}</td></tr></tbody>
+      </table></div>
+      <p class="foot">技术规格接口常返回空,缺失一律标 <b>—</b>,绝不臆造。</p>
+    </div>
+    <div class="sku-subpane" data-owner="A" data-sub="t3">
+      <!-- 星级分布条 + 真实评论逐字引用 -->
+      <div class="tw"><table>
+        <thead><tr><th class="l">SKU</th><th>星级</th><th>好评率</th></tr></thead>
+        <tbody><tr>
+          <td class="l">{标题}</td>
+          <td><span class="star-bar"><span class="star-track"><span class="star-fill" style="width:90%"></span></span>4.5</span></td>
+          <td>{—%}</td>
+        </tr></tbody>
+      </table></div>
+      <p class="foot">口碑为真实星级分布;评论原文逐字引用,接口无原文时改星级分布 + 分析师研判,不编造。</p>
+    </div>
+  </div>
+
+  <div class="country-pane" data-cty="B">
+    <p class="foot">{国家B 同结构,略}</p>
+  </div>
+</section>
+
+<!-- ============ Ch.07 战略建议:洞察盒 ============ -->
+<section class="section" id="strategy">
+  <div class="sec-head">
+    <div class="eyebrow">07 · Strategy</div>
+    <h2 class="sec-title">{战略建议大标题}</h2>
+  </div>
+  <div class="ibox">
+    <h4>切入路径</h4>
+    <ul>
+      <li><b>阶段一 · 走量验证</b>:{...}</li>
+      <li><b>阶段二 · 利润突围</b>:{...}</li>
+      <li><b>阶段三 · 旗舰建品牌</b>:{...}</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 附录:无数据市场定性前瞻 + 方法论 ============ -->
+<section class="section" id="appendix">
+  <div class="sec-head">
+    <div class="eyebrow">99 · Appendix</div>
+    <h2 class="sec-title">附录</h2>
+  </div>
+  <div class="ibox">
+    <h4>方法论与局限</h4>
+    <ul>
+      <li><b>{无数据市场}</b>:无平台级数据,本章仅定性前瞻,不出数字。</li>
+      <li><b>分类器</b>:定义性特征门控({如气流}),被剔除高销量清单与存疑清单已落盘,可复算。</li>
+    </ul>
+  </div>
+</section>
+
+<div class="foot-sec">
+  数据源:{...} · 采集日:{YYYY-MM-DD} · 报告口径见顶部声明条<br>
+  全程零编造,缺失标"—";估算值与分析师研判均已标注。本报告仅供内部参考。
+</div>
+
+<script>
+// 国家 Tab 切换
+document.querySelectorAll('#sku-country-tabs .tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const cty=btn.dataset.cty;
+    document.querySelectorAll('#sku-country-tabs .tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.country-pane').forEach(p=>p.classList.toggle('active',p.dataset.cty===cty));
+  });
+});
+// 子 Tab 切换(每个 owner 独立)
+document.querySelectorAll('.sku-subtabs').forEach(tabs=>{
+  const owner=tabs.dataset.owner;
+  tabs.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const sub=btn.dataset.sub;
+      tabs.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll(`.sku-subpane[data-owner="${owner}"]`).forEach(p=>
+        p.classList.toggle('active',p.dataset.sub===sub));
+    });
+  });
+});
+</script>
+</body>
+</html>

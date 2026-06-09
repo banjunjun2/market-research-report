@@ -1,0 +1,21 @@
+# 抓取产生的数据(不入库)
+data/
+**/data/raw/
+**/data/clean/
+*.sse
+
+# 生成的报告产物(按需保留,默认不入库)
+output/
+*.local.html
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
